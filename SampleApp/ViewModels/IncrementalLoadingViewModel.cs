@@ -1,6 +1,5 @@
 ﻿using Bogus;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Toolkit.Collections;
 using SampleApp.Models;
 using System;
 using System.Collections.Generic;

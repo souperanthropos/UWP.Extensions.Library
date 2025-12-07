@@ -1,11 +1,10 @@
-﻿using Microsoft.Toolkit.Uwp.UI;
+﻿using CommunityToolkit.WinUI.Collections;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using UWP.Extensions.Library.Extensions;

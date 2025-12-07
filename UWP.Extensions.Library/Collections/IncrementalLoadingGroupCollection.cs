@@ -1,5 +1,4 @@
-﻿using Microsoft.Toolkit.Collections;
-using Microsoft.Toolkit.Uwp.UI;
+﻿using CommunityToolkit.WinUI.Collections;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,6 +13,85 @@ using Windows.UI.Xaml.Data;
 
 namespace UWP.Extensions.Library.Collections
 {
+    /// <summary>
+    /// An interface for a grouped collection of items.
+    /// It allows us to use x:Bind with <see cref="ObservableGroup{TKey, TValue}"/> and <see cref="ReadOnlyObservableGroup{TKey, TValue}"/> by providing
+    /// a non-generic type that we can declare using x:DataType.
+    /// </summary>
+    public interface IReadOnlyObservableGroup : INotifyPropertyChanged
+    {
+        /// <summary>
+        /// Gets the key for the current collection, as an <see cref="object"/>.
+        /// It is immutable.
+        /// </summary>
+        object Key { get; }
+
+        /// <summary>
+        /// Gets the number of items currently in the grouped collection.
+        /// </summary>
+        int Count { get; }
+    }
+
+    public class ObservableGroup<TKey, TValue> : ObservableCollection<TValue>, IGrouping<TKey, TValue>, IReadOnlyObservableGroup
+    {
+        /// <summary>
+        /// The cached <see cref="PropertyChangedEventArgs"/> for <see cref="Key"/>
+        /// </summary>
+        private static readonly PropertyChangedEventArgs KeyChangedEventArgs = new PropertyChangedEventArgs(nameof(Key));
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ObservableGroup{TKey, TValue}"/> class.
+        /// </summary>
+        /// <param name="key">The key for the group.</param>
+        public ObservableGroup(TKey key)
+        {
+            this.key = key;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ObservableGroup{TKey, TValue}"/> class.
+        /// </summary>
+        /// <param name="grouping">The grouping to fill the group.</param>
+        public ObservableGroup(IGrouping<TKey, TValue> grouping)
+            : base(grouping)
+        {
+            this.key = grouping.Key;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ObservableGroup{TKey, TValue}"/> class.
+        /// </summary>
+        /// <param name="key">The key for the group.</param>
+        /// <param name="collection">The initial collection of data to add to the group.</param>
+        public ObservableGroup(TKey key, IEnumerable<TValue> collection)
+            : base(collection)
+        {
+            this.key = key;
+        }
+
+        private TKey key;
+
+        /// <summary>
+        /// Gets or sets the key of the group.
+        /// </summary>
+        public TKey Key
+        {
+            get => this.key;
+            set
+            {
+                if (!EqualityComparer<TKey>.Default.Equals(this.key, value))
+                {
+                    this.key = value;
+
+                    OnPropertyChanged(KeyChangedEventArgs);
+                }
+            }
+        }
+
+        /// <inheritdoc/>
+        object IReadOnlyObservableGroup.Key => Key;
+    }
+
     public class IncrementalLoadingGroupCollection<TKey, TValue> : ObservableCollection<ObservableGroup<TKey, TValue>>, IComparer<TValue>, ISupportIncrementalLoading
     {
         private readonly SemaphoreSlim _mutex = new SemaphoreSlim(1);
