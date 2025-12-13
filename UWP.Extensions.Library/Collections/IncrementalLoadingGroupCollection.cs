@@ -251,6 +251,8 @@ namespace UWP.Extensions.Library.Collections
             }
         }
 
+        public void RefreshFilter() => HandleFilterChanged();
+
         public IAsyncOperation<LoadMoreItemsResult> LoadMoreItemsAsync(uint count)
             => LoadMoreItemsAsync(count, new CancellationToken(false)).AsAsyncOperation();
 
