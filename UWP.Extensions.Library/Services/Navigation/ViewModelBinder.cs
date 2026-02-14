@@ -21,6 +21,11 @@ namespace UWP.Extensions.Library.Services.Navigation
             }
         }
 
+        public void UnBind(FrameworkElement view)
+        {
+            (view.DataContext as IViewModelBase)?.OnBackRequested();
+        }
+
         private void View_Loaded(object sender, RoutedEventArgs e)
         {
             if (sender is FrameworkElement view)

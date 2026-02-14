@@ -8,5 +8,6 @@ namespace UWP.Extensions.Library.Services.Navigation.Interfaces
     {
         void OnNavigationCompleted(Dictionary<string, object> parameter, NavigationMode navigationMode);
         Task InitializeAsync();
+        void OnBackRequested();
     }
 }

@@ -97,7 +97,14 @@ namespace UWP.Extensions.Library.Services.Navigation
             if (_routeMap.ContainsKey(routeName))
             {
                 var frame = _routeMap[routeName];
-                if (frame.CanGoBack) frame.GoBack();
+                if (frame.CanGoBack)
+                {
+                    if(frame.Content is Page view)
+                    {
+                        viewModelBinder.UnBind(view);
+                    }
+                    frame.GoBack();
+                }
                 return;
             }
             throw new Exception($"Route name {routeName} is not registered");
